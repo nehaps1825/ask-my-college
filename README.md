@@ -1,0 +1,50 @@
+# Ask My College Assistant
+
+A chatbot that answers questions from college PDFs, such as the syllabus and exam rules, and lists the files and pages it searched. It runs on your own computer, with no paid API key.
+
+## How it works
+
+1. `ingest.py` reads the PDFs, splits the text into chunks and stores their embeddings in ChromaDB.
+2. `rag.py` finds the 4 chunks closest to a question and asks a local model to answer from them.
+3. `app.py` provides the web page.
+
+## Tech stack
+
+Python 3.12, Streamlit, Ollama (`llama3.2`, `nomic-embed-text`), ChromaDB, pypdf
+
+## Setup (Windows)
+
+Install Python 3.12, Git, [Ollama](https://ollama.com) and the [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). Then run:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/ask-my-college.git
+cd ask-my-college
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+ollama pull llama3.2
+ollama pull nomic-embed-text
+mkdir data
+```
+
+Copy your PDFs into `data`, then run:
+
+```bash
+python ingest.py
+streamlit run app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+## Limitations
+
+- Scanned (image-only) PDFs are not supported.
+- Answers can be wrong, so check important details in the original document.
+- If you remove or replace a PDF, delete the `db` folder and run `ingest.py` again.
+
+## Planned improvements
+
+- PDF upload from the web page
+- OCR for scanned circulars
+- Tamil language support
+- Accuracy testing with a set of sample questions
