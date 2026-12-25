@@ -7,6 +7,8 @@ A chatbot that answers questions from college PDFs, such as the syllabus and exa
 1. `ingest.py` reads the PDFs, splits the text into chunks and stores their embeddings in ChromaDB.
 2. `rag.py` finds the 4 chunks closest to a question and asks a local model to answer from them.
 3. `app.py` provides the web page.
+4. Admins can log in from the sidebar to upload and index new PDFs.
+5. `eval.py` runs a set of test questions to check accuracy.
 
 ## Tech stack
 
@@ -17,7 +19,7 @@ Python 3.12, Streamlit, Ollama (`llama3.2`, `nomic-embed-text`), ChromaDB, pypdf
 Install Python 3.12, Git, [Ollama](https://ollama.com) and the [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). Then run:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ask-my-college.git
+git clone https://github.com/nehaps1825/ask-my-college.git
 cd ask-my-college
 python -m venv .venv
 .venv\Scripts\activate
@@ -31,6 +33,7 @@ Copy your PDFs into `data`, then run:
 
 ```bash
 python ingest.py
+Open http://localhost:8501 in your browser.
 streamlit run app.py
 ```
 
@@ -44,7 +47,7 @@ admin_password = "choose-a-strong-password"
 The file is ignored by Git. In the app's sidebar, log in under **Admin** to
 upload a PDF into `data/` and index it.
 
-Open http://localhost:8501 in your browser.
+<!-- Open http://localhost:8501 in your browser. -->
 
 ## Limitations
 
