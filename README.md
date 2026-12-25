@@ -34,6 +34,16 @@ python ingest.py
 streamlit run app.py
 ```
 
+To enable PDF uploads, create `.streamlit/secrets.toml` and set an admin
+password:
+
+```toml
+admin_password = "choose-a-strong-password"
+```
+
+The file is ignored by Git. In the app's sidebar, log in under **Admin** to
+upload a PDF into `data/` and index it.
+
 Open http://localhost:8501 in your browser.
 
 ## Limitations
@@ -44,7 +54,6 @@ Open http://localhost:8501 in your browser.
 
 ## Planned improvements
 
-- PDF upload from the web page
 - OCR for scanned circulars
 - Tamil language support
 - Accuracy testing with a set of sample questions
