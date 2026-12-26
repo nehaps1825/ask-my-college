@@ -12,11 +12,14 @@ A chatbot that answers questions from college PDFs, such as the syllabus and exa
 
 ## Tech stack
 
-Python 3.12, Streamlit, Ollama (`llama3.2`, `nomic-embed-text`), ChromaDB, pypdf
+Python 3.12, Streamlit, Ollama (`llama3.2`, `nomic-embed-text`), ChromaDB,
+pypdf, PyMuPDF, pytesseract, and Tesseract OCR
 
 ## Setup (Windows)
 
-Install Python 3.12, Git, [Ollama](https://ollama.com) and the [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). Then run:
+Install Python 3.12, Git, [Ollama](https://ollama.com), and Tesseract OCR at
+`C:\Program Files\Tesseract-OCR\tesseract.exe` with the `eng` and `tam`
+language data. Also install the [Microsoft Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe). Then run:
 
 ```bash
 git clone https://github.com/nehaps1825/ask-my-college.git
@@ -51,12 +54,12 @@ upload a PDF into `data/` and index it.
 
 ## Limitations
 
-- Scanned (image-only) PDFs are not supported.
+- Pages with fewer than 50 extractable characters are OCRed with English and
+  Tamil language data; OCR accuracy depends on scan quality.
 - Answers can be wrong, so check important details in the original document.
 - If you remove or replace a PDF, delete the `db` folder and run `ingest.py` again.
 
 ## Planned improvements
 
-- OCR for scanned circulars
 - Tamil language support
 - Accuracy testing with a set of sample questions
