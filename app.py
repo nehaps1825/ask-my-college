@@ -1,10 +1,44 @@
+import csv
 import hmac
 from pathlib import Path
+import uuid
 
 import streamlit as st
 from ingest import DATA_DIR, index_pdf
 from rag import ask
 
+FEEDBACK_FILE = Path(__file__).resolve().parent / "feedback.csv"
+
+
+def save_feedback(message_id, rating):
+    message = next(
+        entry
+        for entry in st.session_state.chat_history
+        if entry["id"] == message_id
+    )
+    comment = st.session_state.get(f"feedback_comment_{message_id}", "").strip()
+
+    with FEEDBACK_FILE.open("a", encoding="utf-8", newline="") as feedback_file:
+        writer = csv.DictWriter(
+            feedback_file,
+            fieldnames=["question", "answer", "rating", "comment"],
+        )
+        if feedback_file.tell() == 0:
+            writer.writeheader()
+        writer.writerow(
+            {
+                "question": message["question"],
+                "answer": message["answer"],
+                "rating": rating,
+                "comment": comment,
+            }
+        )
+
+    message["rating"] = rating
+    message["comment"] = comment
+
+
+st.session_state.setdefault("chat_history", [])
 st.session_state.setdefault("admin_authenticated", False)
 
 with st.sidebar:
@@ -63,9 +97,47 @@ st.title("Ask My College")
 question = st.chat_input("Ask about syllabus, exams, rules...")
 
 if question:
-    st.chat_message("user").write(question)
     with st.spinner("Searching..."):
         answer, sources = ask(question)
+
+    st.session_state.chat_history.append(
+        {
+            "id": uuid.uuid4().hex,
+            "question": question,
+            "answer": answer,
+            "sources": sources,
+            "rating": "",
+            "comment": "",
+        }
+    )
+
+for message in st.session_state.chat_history:
+    with st.chat_message("user"):
+        st.write(message["question"])
+
     with st.chat_message("assistant"):
-        st.write(answer)
-        st.caption("Searched in: " + "; ".join(sources))
+        st.write(message["answer"])
+        st.caption("Searched in: " + "; ".join(message["sources"]))
+
+        if message["rating"]:
+            st.caption(f"Feedback saved: {message['rating']}")
+            if message["comment"]:
+                st.caption("Comment: " + message["comment"])
+        else:
+            st.text_area(
+                "Optional comment",
+                key=f"feedback_comment_{message['id']}",
+            )
+            with st.container(horizontal=True):
+                st.button(
+                    "Helpful",
+                    key=f"feedback_helpful_{message['id']}",
+                    on_click=save_feedback,
+                    args=(message["id"], "helpful"),
+                )
+                st.button(
+                    "Not helpful",
+                    key=f"feedback_not_helpful_{message['id']}",
+                    on_click=save_feedback,
+                    args=(message["id"], "not helpful"),
+                )

@@ -9,6 +9,7 @@ A chatbot that answers questions from college PDFs, such as the syllabus and exa
 3. `app.py` provides the web page.
 4. Admins can log in from the sidebar to upload and index new PDFs.
 5. `eval.py` runs a set of test questions to check accuracy.
+6. Answer ratings and optional comments are saved to `feedback.csv`.
 
 ## Tech stack
 
@@ -49,6 +50,7 @@ admin_password = "choose-a-strong-password"
 
 The file is ignored by Git. In the app's sidebar, log in under **Admin** to
 upload a PDF into `data/` and index it.
+Feedback is stored locally in `feedback.csv`, which is also ignored by Git.
 
 <!-- Open http://localhost:8501 in your browser. -->
 
